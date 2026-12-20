@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hatay 3D · 3 Dakikalık İzleyici Modu Oynanış Videosu (MP4)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        background: radial-gradient(ellipse at top, #1f2e54 0%, #141222 52%, #09080e 100%);
+        color: #fffaf2;
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      }
+      .card {
+        width: 100%;
+        max-width: 1080px;
+        border-radius: 20px;
+        border: 1px solid rgba(251, 191, 36, 0.28);
+        background: rgba(14, 15, 24, 0.94);
+        box-shadow: 0 28px 72px rgba(0, 0, 0, 0.72);
+        overflow: hidden;
+      }
+      .header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 16px 22px;
+        border-bottom: 1px solid rgba(255, 250, 242, 0.1);
+      }
+      .title-block h1 {
+        font-family: 'Outfit', sans-serif;
+        font-size: 20px;
+        font-weight: 900;
+        letter-spacing: 0.02em;
+      }
+      .title-block p {
+        font-size: 12px;
+        color: rgba(254, 243, 199, 0.76);
+        margin-top: 2px;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 18px;
+        border-radius: 999px;
+        border: none;
+        background: #f59e0b;
+        color: #1a120b;
+        font-size: 13px;
+        font-weight: 800;
+        text-decoration: none;
+        cursor: pointer;
+        transition: transform 0.15s ease, background 0.15s ease;
+      }
+      .btn:hover {
+        background: #fbbf24;
+        transform: scale(1.03);
+      }
+      .btn:active {
+        transform: scale(0.97);
+      }
+      .btn-secondary {
+        background: transparent;
+        color: #e2e8f0;
+        border: 1px solid rgba(226, 232, 240, 0.3);
+      }
+      .btn-secondary:hover {
+        background: rgba(226, 232, 240, 0.12);
+      }
+      .video-wrap {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        background: #000;
+      }
+      video {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .chapters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+        padding: 14px 22px 8px;
+        border-top: 1px solid rgba(255, 250, 242, 0.08);
+      }
+      .ch-btn {
+        border: 1px solid rgba(96, 165, 250, 0.3);
+        background: rgba(30, 58, 138, 0.25);
+        color: #dbeafe;
+        border-radius: 8px;
+        padding: 5px 10px;
+        font-size: 11.5px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background 0.15s ease, border-color 0.15s ease;
+      }
+      .ch-btn:hover {
+        background: rgba(59, 130, 246, 0.38);
+        border-color: rgba(147, 197, 253, 0.65);
+      }
+      .ch-btn span {
+        color: #fbbf24;
+        margin-right: 5px;
+        font-variant-numeric: tabular-nums;
+      }
+      .footer {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 22px 16px;
+        font-size: 12px;
+        color: rgba(226, 232, 240, 0.72);
+      }
+      .footer a {
+        color: #fbbf24;
+        text-decoration: none;
+        font-weight: 700;
+      }
+      .footer a:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="header">
+        <div class="title-block">
+          <h1>Hatay 3D · 3 Dakikalık İzleyici Modu Oynanış Videosu</h1>
+          <p>
+            Canlı oyun içi çekim · Trafik, Polis/GBT, tarihi dokular, BİM·ŞOK·A101, tramvay, Asi Nehri, yeşil alanlar, sesli sohbetler ve 1. şahıs açılar
+          </p>
+        </div>
+        <div class="actions">
+          <button id="dlBtn" type="button" class="btn">MP4 İndir</button>
+          <a href="./media/hatay_izleyici_3dk.mp4" download="hatay_izleyici_3dk.mp4" class="btn btn-secondary">
+            Doğrudan Dosya
+          </a>
+        </div>
+      </div>
+
+      <div class="video-wrap">
+        <video
+          id="vid"
+          controls
+          playsinline
+          preload="metadata"
+          src="./media/hatay_izleyici_3dk.mp4"
+        ></video>
+      </div>
+
+      <div class="chapters">
+        <button class="ch-btn" type="button" data-time="0"><span>0:00</span>Panorama</button>
+        <button class="ch-btn" type="button" data-time="11"><span>0:11</span>Trafik</button>
+        <button class="ch-btn" type="button" data-time="21"><span>0:21</span>Polis &amp; GBT</button>
+        <button class="ch-btn" type="button" data-time="31"><span>0:31</span>Uzun Çarşı</button>
+        <button class="ch-btn" type="button" data-time="42"><span>0:42</span>Habib-i Neccar</button>
+        <button class="ch-btn" type="button" data-time="52"><span>0:52</span>Cumhuriyet</button>
+        <button class="ch-btn" type="button" data-time="63"><span>1:03</span>6 Şubat Anıtı</button>
+        <button class="ch-btn" type="button" data-time="72"><span>1:12</span>Cumbalı Konaklar</button>
+        <button class="ch-btn" type="button" data-time="81"><span>1:21</span>BİM·ŞOK·A101</button>
+        <button class="ch-btn" type="button" data-time="91"><span>1:31</span>Tramvay</button>
+        <button class="ch-btn" type="button" data-time="100"><span>1:40</span>Asi Nehri &amp; Köprü</button>
+        <button class="ch-btn" type="button" data-time="111"><span>1:51</span>Harbiye</button>
+        <button class="ch-btn" type="button" data-time="121"><span>2:01</span>Su Kaynağı &amp; Park</button>
+        <button class="ch-btn" type="button" data-time="130"><span>2:10</span>Hakan &amp; Burak</button>
+        <button class="ch-btn" type="button" data-time="140"><span>2:20</span>Furkan &amp; Zeynep</button>
+        <button class="ch-btn" type="button" data-time="152"><span>2:32</span>1. Şahıs Yürüyüş</button>
+        <button class="ch-btn" type="button" data-time="162"><span>2:42</span>1. Şahıs Sürüş</button>
+        <button class="ch-btn" type="button" data-time="171"><span>2:51</span>Gün Batımı Final</button>
+      </div>
+
+      <div class="footer">
+        <span id="status">3:00 · 1280×720 HD MP4 · H.264 / AAC stereo ses (Türkçe karakter diyalogları ve müzikler).</span>
+        <div>
+          <a href="./media/hatay_fragman.mp4" download="hatay_fragman.mp4">Eski Fragmanı İndir</a>
+          &nbsp;·&nbsp;
+          <a href="../trailer.html">3D Canlı Sahneyi Aç</a>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const VIDEO_URL = './media/hatay_izleyici_3dk.mp4';
+      const dlBtn = document.getElementById('dlBtn');
+      const status = document.getElementById('status');
+      const vid = document.getElementById('vid');
+
+      fetch(VIDEO_URL, { method: 'HEAD' })
+        .then((r) => {
+          const len = Number(r.headers.get('content-length') || 0);
+          if (len > 0) {
+            const mb = (len / 1024 / 1024).toFixed(1).replace('.', ',');
+            dlBtn.textContent = `MP4 İndir (${mb} MB)`;
+          }
+        })
+        .catch(() => {});
+
+      document.querySelectorAll('.ch-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          vid.currentTime = Number(btn.getAttribute('data-time') || 0);
+          vid.play().catch(() => {});
+        });
+      });
+
+      dlBtn.addEventListener('click', async () => {
+        const orig = dlBtn.textContent;
+        dlBtn.disabled = true;
+        dlBtn.textContent = 'Hazırlanıyor...';
+        try {
+          const res = await fetch(VIDEO_URL);
+          if (!res.ok) throw new Error('Dosya alınamadı');
+          const blob = await res.blob();
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'hatay_izleyici_3dk.mp4';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 4000);
+          status.textContent = 'İndirme başlatıldı: hatay_izleyici_3dk.mp4';
+        } catch {
+          status.textContent =
+            'Otomatik indirme engellendi; "Doğrudan Dosya" bağlantısına sağ tıklayıp Farklı Kaydet diyebilirsin.';
+        } finally {
+          dlBtn.disabled = false;
+          dlBtn.textContent = orig;
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hatay 3D · Hikaye Modu Oynanış Fragmanı</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #09060a;
+        color: #fffaf2;
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        user-select: none;
+      }
+      #stage {
+        position: relative;
+        width: 100vw;
+        height: 100vh;
+        overflow: hidden;
+        background: #0c0810;
+      }
+      #canvas-mount {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      #canvas-mount canvas {
+        display: block;
+        width: 100% !important;
+        height: 100% !important;
+      }
+      /* Subtle cinema framing bars */
+      .letterbox {
+        position: absolute;
+        left: 0;
+        right: 0;
+        height: 46px;
+        background: rgba(5, 4, 8, 0.94);
+        pointer-events: none;
+        z-index: 12;
+        transition: height 0.4s ease;
+      }
+      .letterbox-top {
+        top: 0;
+      }
+      .letterbox-bottom {
+        bottom: 0;
+      }
+      /* Soft vignette + siren edge pulse */
+      #vignette {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 10;
+        background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 56%, rgba(8, 5, 14, 0.56) 100%);
+      }
+      #siren-wash {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 11;
+        opacity: 0;
+      }
+      /* In-game Story Mode HUD */
+      #hud-top-left {
+        position: absolute;
+        top: 58px;
+        left: 26px;
+        z-index: 20;
+        pointer-events: none;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        opacity: 0;
+      }
+      .location-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 12px;
+        background: rgba(12, 10, 18, 0.78);
+        border-left: 3px solid #f59e0b;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #fef3c7;
+        text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+      }
+      .mission-line {
+        padding-left: 15px;
+        font-size: 13px;
+        font-weight: 700;
+        color: #e2e8f0;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.92);
+      }
+      #hud-wanted {
+        position: absolute;
+        top: 58px;
+        right: 26px;
+        z-index: 20;
+        pointer-events: none;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 5px;
+        opacity: 0;
+      }
+      .wanted-badge {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        padding: 6px 13px;
+        background: rgba(12, 10, 18, 0.82);
+        border-right: 3px solid #ef4444;
+        font-family: 'Outfit', sans-serif;
+        font-size: 19px;
+        line-height: 1;
+        letter-spacing: 2px;
+      }
+      .wanted-star {
+        color: #facc15;
+        text-shadow: 0 0 10px rgba(250, 204, 21, 0.6);
+      }
+      .wanted-star.dim {
+        color: rgba(148, 163, 184, 0.32);
+        text-shadow: none;
+      }
+      .wanted-label {
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #fca5a5;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
+      }
+      #hud-speed {
+        position: absolute;
+        bottom: 62px;
+        right: 26px;
+        z-index: 20;
+        pointer-events: none;
+        padding: 7px 14px;
+        background: rgba(12, 10, 18, 0.78);
+        border-right: 3px solid #38bdf8;
+        font-family: 'Outfit', sans-serif;
+        font-size: 14px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        color: #e0f2fe;
+        opacity: 0;
+      }
+      /* Story subtitle bar */
+      #subtitle-wrap {
+        position: absolute;
+        left: 50%;
+        bottom: 58px;
+        transform: translateX(-50%);
+        z-index: 25;
+        pointer-events: none;
+        width: min(820px, 90vw);
+        text-align: center;
+        opacity: 0;
+      }
+      #subtitle-speaker {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: #fbbf24;
+        margin-bottom: 4px;
+        text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
+      }
+      #subtitle-text {
+        font-size: 21px;
+        font-weight: 800;
+        line-height: 1.28;
+        color: #ffffff;
+        text-shadow:
+          0 2px 4px rgba(0, 0, 0, 0.95),
+          0 4px 16px rgba(0, 0, 0, 0.9);
+      }
+      /* Act title card (Act 1 & Act 6 finale) */
+      #title-card {
+        position: absolute;
+        inset: 0;
+        z-index: 30;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        pointer-events: none;
+        opacity: 0;
+      }
+      #title-kicker {
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0.34em;
+        text-transform: uppercase;
+        color: #fbbf24;
+        margin-bottom: 10px;
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+      }
+      #title-main {
+        font-family: 'Outfit', sans-serif;
+        font-size: 62px;
+        font-weight: 900;
+        letter-spacing: 0.04em;
+        line-height: 1.02;
+        color: #fffaf2;
+        text-shadow: 0 6px 28px rgba(0, 0, 0, 0.9);
+      }
+      #title-sub {
+        margin-top: 14px;
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: #cbd5e1;
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+      }
+      #fade-curtain {
+        position: absolute;
+        inset: 0;
+        background: #050408;
+        pointer-events: none;
+        z-index: 40;
+        opacity: 1;
+      }
+      /* Interactive preview bar (hidden during ?capture=1) */
+      #controls-bar {
+        position: absolute;
+        bottom: 6px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 50;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 5px 14px;
+        background: rgba(15, 12, 20, 0.9);
+        border: 1px solid rgba(251, 191, 36, 0.3);
+        border-radius: 999px;
+        font-size: 12px;
+      }
+      #controls-bar button {
+        border: none;
+        background: #f59e0b;
+        color: #1a120b;
+        font-weight: 800;
+        font-size: 12px;
+        padding: 4px 12px;
+        border-radius: 999px;
+        cursor: pointer;
+      }
+      #controls-bar input[type='range'] {
+        width: 240px;
+        accent-color: #f59e0b;
+      }
+      #time-readout {
+        font-variant-numeric: tabular-nums;
+        color: #fef3c7;
+        min-width: 82px;
+        text-align: right;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="stage">
+      <div id="canvas-mount"></div>
+      <div id="vignette"></div>
+      <div id="siren-wash"></div>
+      <div class="letterbox letterbox-top"></div>
+      <div class="letterbox letterbox-bottom"></div>
+
+      <div id="hud-top-left">
+        <div class="location-tag" id="loc-text">ANTAKYA · ATATÜRK BULVARI</div>
+        <div class="mission-line" id="mission-text">Bölüm 1: Gece Operasyonu</div>
+      </div>
+
+      <div id="hud-wanted">
+        <div class="wanted-badge" id="wanted-stars">
+          <span class="wanted-star">★</span>
+          <span class="wanted-star">★</span>
+          <span class="wanted-star">★</span>
+          <span class="wanted-star">★</span>
+          <span class="wanted-star">★</span>
+        </div>
+        <div class="wanted-label" id="wanted-label">POLİS &amp; YUNUS TAKİBİ</div>
+      </div>
+
+      <div id="hud-speed">128 KM/SA</div>
+
+      <div id="subtitle-wrap">
+        <div id="subtitle-speaker"></div>
+        <div id="subtitle-text"></div>
+      </div>
+
+      <div id="title-card">
+        <div id="title-kicker">HATAY 3D · HİKAYE MODU</div>
+        <div id="title-main">ANTAKYA OPERASYONU</div>
+        <div id="title-sub">OYNANIŞ FRAGMANI</div>
+      </div>
+
+      <div id="fade-curtain"></div>
+
+      <div id="controls-bar">
+        <button id="play-btn" type="button">Oynat</button>
+        <input id="scrub" type="range" min="0" max="44" step="0.04" value="0" />
+        <span id="time-readout">0.0 / 44.0s</span>
+      </div>
+    </div>
+    <script type="module" src="/src/trailer.ts"></script>
+  </body>
+</html>
